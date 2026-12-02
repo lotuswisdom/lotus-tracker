@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background:#000000; color:#ffffff; margin:0; padding:0;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>莲华念诵 · Lotus Tracker</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #07090f;
+      --elevated: #0d111a;
+      --lotus: #00F3FF;
+      --lotus-glow: rgba(0, 243, 255, 0.55);
+      --ami-color: #FFD700;
+      --ami-glow: rgba(255, 215, 0, 0.55);
+      --cyan: #00F3FF;
+      --pink: #FF6EC7;
+      --gold: #FFD700;
+      --text: #F4F9FF;
+      --muted: #8B9BB4;
+      --ref-size: 19px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: #000000 !important;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 12px;
+      gap: 9px;
+      background: #000000;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--pink);
+      filter: drop-shadow(0 0 8px rgba(255, 110, 199, 0.8));
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.35);
+    }
+
+    .icon-btn.sound-on {
+      border-color: rgba(0, 243, 255, 0.4);
+      color: var(--cyan);
+    }
+
+    .backup-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      display: none;
+    }
+
+    .backup-dot.show {
+      display: block;
+      animation: dotPulse 1.6s infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Practice Selector Pill */
+    .practice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid rgba(255, 110, 199, 0.35);
+      border-radius: 14px;
+      padding: 8px 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(255, 110, 199, 0.12);
+    }
+
+    .practice-bar:hover {
+      border-color: var(--pink);
+    }
+
+    .practice-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .practice-label {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .practice-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pink);
+      text-shadow: 0 0 10px rgba(255, 110, 199, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .practice-switch-tag {
+      font-size: 11px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* 3-Tab Nav */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--lotus);
+      color: var(--lotus);
+      text-shadow: 0 0 10px var(--lotus-glow);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.18);
+    }
+
+    /* Tab Views */
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* ====================================================================
+       TAB 1: PURE PULSATING LOTUS TRACKER
+       ==================================================================== */
+    .lotus-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .lotus-btn {
+      position: relative;
+      width: clamp(210px, 52vw, 275px);
+      height: clamp(210px, 52vw, 275px);
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      transition: transform 0.12s ease;
+    }
+
+    .lotus-btn:active {
+      transform: scale(0.94);
+    }
+
+    .lotus-halo {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--lotus-glow) 0%, transparent 68%);
+      pointer-events: none;
+      animation: haloPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.35; }
+      50% { transform: scale(1.08); opacity: 0.68; }
+    }
+
+    .lotus-ripple {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--lotus);
+      box-shadow: 0 0 18px var(--lotus);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lotus-ripple.animate {
+      animation: rippleOut 0.65s ease-out forwards;
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.75); opacity: 0.92; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .lotus-svg {
+      width: 92%;
+      height: 92%;
+      color: var(--lotus);
+      filter: drop-shadow(0 0 8px var(--lotus)) drop-shadow(0 0 22px var(--lotus-glow));
+      transition: color 0.35s ease, filter 0.35s ease, transform 0.22s ease;
+      animation: lotusFloat 4s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes lotusFloat {
+      0%, 100% { transform: scale(0.97); }
+      50% { transform: scale(1.03); }
+    }
+
+    .lotus-btn.bloom .lotus-svg {
+      transform: scale(1.1);
+    }
+
+    .plus-float {
+      position: absolute;
+      top: 4%;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--lotus);
+      text-shadow: 0 0 12px var(--lotus);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .plus-float.show {
+      animation: floatUp 0.55s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(10px); opacity: 1; }
+      100% { transform: translateY(-20px); opacity: 0; }
+    }
+
+    .lotus-hint {
+      font-size: 12px;
+      color: var(--lotus);
+      text-shadow: 0 0 10px var(--lotus-glow);
+      letter-spacing: 0.12em;
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .quick-btn {
+      height: 44px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quick-btn.undo:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .quick-btn.mala {
+      border-color: rgba(255, 215, 0, 0.35);
+      color: var(--gold);
+    }
+
+    .quick-btn.mala:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.3);
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #020306;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 7px 4px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-today { color: var(--lotus); text-shadow: 0 0 10px var(--lotus-glow); }
+    .c-total { color: var(--pink); text-shadow: 0 0 10px rgba(255, 110, 199, 0.6); }
+    .c-goal  { color: var(--gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.55); cursor: pointer; }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bar-pct {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #020306;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lotus), var(--pink), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    /* ====================================================================
+       TAB 2: SEPARATE REFERENCE PAGE
+       ==================================================================== */
+    .ref-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ref-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .ref-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ref-tools {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: #020306;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      color: var(--cyan);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ref-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ref-text {
+      font-size: var(--ref-size);
+      line-height: 1.95;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .ref-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .ref-editor {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ref-editor.show {
+      display: flex;
+    }
+
+    .ref-textarea {
+      flex: 1;
+      width: 100%;
+      background: #020306;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.75;
+      resize: none;
+      outline: none;
+    }
+
+    .back-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(0, 243, 255, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ====================================================================
+       TAB 3: AMITABHA PROGRESSIVE BLOOMING LOTUS + 6 CHARACTERS BELOW
+       ==================================================================== */
+    .ami-stage {
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.03) 0%, #030408 75%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .ami-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 4;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ami-color);
+      text-shadow: 0 0 10px var(--ami-glow);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 4px 10px;
+      transition: color 0.35s ease;
+    }
+
+    .rhythm-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spd-group {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spd-group.show {
+      display: flex;
+    }
+
+    .spd-btn {
+      padding: 4px 7px;
+      border-radius: 8px;
+      background: #020306;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .spd-btn.active {
+      border-color: var(--ami-color);
+      color: var(--ami-color);
+    }
+
+    .rhythm-toggle {
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #020306;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rhythm-toggle.running {
+      border-color: var(--ami-color);
+      color: var(--ami-color);
+      box-shadow: 0 0 12px var(--ami-glow);
+    }
+
+    /* Upper Lotus Bloom Area */
+    .ami-lotus-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .ami-halo {
+      position: absolute;
+      width: clamp(140px, 38vw, 195px);
+      height: clamp(140px, 38vw, 195px);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--ami-glow) 0%, transparent 70%);
+      opacity: 0.16;
+      transform: scale(0.72);
+      transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease;
+      pointer-events: none;
+    }
+
+    .ami-ripple {
+      position: absolute;
+      width: clamp(140px, 38vw, 195px);
+      height: clamp(140px, 38vw, 195px);
+      border-radius: 50%;
+      border: 2px solid var(--ami-color);
+      box-shadow: 0 0 22px var(--ami-color);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ami-ripple.animate {
+      animation: amiRippleOut 0.75s ease-out forwards;
+    }
+
+    @keyframes amiRippleOut {
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+
+    .ami-plus {
+      position: absolute;
+      top: 4px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ami-color);
+      text-shadow: 0 0 14px var(--ami-color);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .ami-plus.show {
+      animation: floatUp 0.65s ease-out forwards;
+    }
+
+    .ami-lotus-svg {
+      width: clamp(150px, 40vw, 205px);
+      height: clamp(150px, 40vw, 205px);
+      color: var(--ami-color);
+      opacity: 0.36;
+      transform: scale(0.78);
+      filter: drop-shadow(0 0 4px var(--ami-color));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease,
+                  filter 0.35s ease,
+                  color 0.35s ease;
+      z-index: 2;
+    }
+
+    /* Progressive Petal Layers inside Amitabha Lotus */
+    .ami-petal-center {
+      transition: transform 0.35s ease, fill-opacity 0.35s ease;
+      transform-origin: 120px 162px;
+    }
+    .ami-petal-inner-l, .ami-petal-inner-r,
+    .ami-petal-mid-l, .ami-petal-mid-r,
+    .ami-petal-outer-l, .ami-petal-outer-r,
+    .ami-petal-base {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease,
+                  fill-opacity 0.35s ease;
+      transform-origin: 120px 162px;
+    }
+
+    /* Resting Bud State (0/6) - Petals folded inward */
+    .ami-lotus-svg.stage-0 .ami-petal-inner-l { transform: rotate(13deg) scaleY(0.92); opacity: 0.55; }
+    .ami-lotus-svg.stage-0 .ami-petal-inner-r { transform: rotate(-13deg) scaleY(0.92); opacity: 0.55; }
+    .ami-lotus-svg.stage-0 .ami-petal-mid-l   { transform: rotate(24deg) scale(0.84); opacity: 0.25; }
+    .ami-lotus-svg.stage-0 .ami-petal-mid-r   { transform: rotate(-24deg) scale(0.84); opacity: 0.25; }
+    .ami-lotus-svg.stage-0 .ami-petal-outer-l { transform: rotate(34deg) scale(0.75); opacity: 0.08; }
+    .ami-lotus-svg.stage-0 .ami-petal-outer-r { transform: rotate(-34deg) scale(0.75); opacity: 0.08; }
+
+    /* Stage 1 (南) */
+    .ami-lotus-svg.stage-1 {
+      opacity: 0.52;
+      transform: scale(0.83);
+      filter: drop-shadow(0 0 7px var(--ami-color));
+    }
+    .ami-lotus-svg.stage-1 .ami-petal-inner-l { transform: rotate(9deg) scaleY(0.95); opacity: 0.72; }
+    .ami-lotus-svg.stage-1 .ami-petal-inner-r { transform: rotate(-9deg) scaleY(0.95); opacity: 0.72; }
+    .ami-lotus-svg.stage-1 .ami-petal-mid-l   { transform: rotate(19deg) scale(0.88); opacity: 0.42; }
+    .ami-lotus-svg.stage-1 .ami-petal-mid-r   { transform: rotate(-19deg) scale(0.88); opacity: 0.42; }
+    .ami-lotus-svg.stage-1 .ami-petal-outer-l { transform: rotate(28deg) scale(0.8); opacity: 0.18; }
+    .ami-lotus-svg.stage-1 .ami-petal-outer-r { transform: rotate(-28deg) scale(0.8); opacity: 0.18; }
+
+    /* Stage 2 (无) */
+    .ami-lotus-svg.stage-2 {
+      opacity: 0.66;
+      transform: scale(0.88);
+      filter: drop-shadow(0 0 11px var(--ami-color)) drop-shadow(0 0 18px var(--ami-glow));
+    }
+    .ami-lotus-svg.stage-2 .ami-petal-inner-l { transform: rotate(6deg) scaleY(0.97); opacity: 0.85; }
+    .ami-lotus-svg.stage-2 .ami-petal-inner-r { transform: rotate(-6deg) scaleY(0.97); opacity: 0.85; }
+    .ami-lotus-svg.stage-2 .ami-petal-mid-l   { transform: rotate(14deg) scale(0.92); opacity: 0.6; }
+    .ami-lotus-svg.stage-2 .ami-petal-mid-r   { transform: rotate(-14deg) scale(0.92); opacity: 0.6; }
+    .ami-lotus-svg.stage-2 .ami-petal-outer-l { transform: rotate(22deg) scale(0.86); opacity: 0.32; }
+    .ami-lotus-svg.stage-2 .ami-petal-outer-r { transform: rotate(-22deg) scale(0.86); opacity: 0.32; }
+
+    /* Stage 3 (阿) */
+    .ami-lotus-svg.stage-3 {
+      opacity: 0.79;
+      transform: scale(0.93);
+      filter: drop-shadow(0 0 14px var(--ami-color)) drop-shadow(0 0 26px var(--ami-glow));
+    }
+    .ami-lotus-svg.stage-3 .ami-petal-inner-l { transform: rotate(3deg); opacity: 0.94; }
+    .ami-lotus-svg.stage-3 .ami-petal-inner-r { transform: rotate(-3deg); opacity: 0.94; }
+    .ami-lotus-svg.stage-3 .ami-petal-mid-l   { transform: rotate(9deg) scale(0.96); opacity: 0.78; }
+    .ami-lotus-svg.stage-3 .ami-petal-mid-r   { transform: rotate(-9deg) scale(0.96); opacity: 0.78; }
+    .ami-lotus-svg.stage-3 .ami-petal-outer-l { transform: rotate(15deg) scale(0.91); opacity: 0.52; }
+    .ami-lotus-svg.stage-3 .ami-petal-outer-r { transform: rotate(-15deg) scale(0.91); opacity: 0.52; }
+
+    /* Stage 4 (弥) */
+    .ami-lotus-svg.stage-4 {
+      opacity: 0.9;
+      transform: scale(0.98);
+      filter: drop-shadow(0 0 18px var(--ami-color)) drop-shadow(0 0 34px var(--ami-glow));
+    }
+    .ami-lotus-svg.stage-4 .ami-petal-inner-l { transform: rotate(1deg); opacity: 1; }
+    .ami-lotus-svg.stage-4 .ami-petal-inner-r { transform: rotate(-1deg); opacity: 1; }
+    .ami-lotus-svg.stage-4 .ami-petal-mid-l   { transform: rotate(4deg); opacity: 0.92; }
+    .ami-lotus-svg.stage-4 .ami-petal-mid-r   { transform: rotate(-4deg); opacity: 0.92; }
+    .ami-lotus-svg.stage-4 .ami-petal-outer-l { transform: rotate(8deg) scale(0.96); opacity: 0.75; }
+    .ami-lotus-svg.stage-4 .ami-petal-outer-r { transform: rotate(-8deg) scale(0.96); opacity: 0.75; }
+
+    /* Stage 5 (陀) */
+    .ami-lotus-svg.stage-5 {
+      opacity: 0.97;
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 22px var(--ami-color)) drop-shadow(0 0 42px var(--ami-glow));
+    }
+    .ami-lotus-svg.stage-5 .ami-petal-inner-l,
+    .ami-lotus-svg.stage-5 .ami-petal-inner-r,
+    .ami-lotus-svg.stage-5 .ami-petal-mid-l,
+    .ami-lotus-svg.stage-5 .ami-petal-mid-r { transform: rotate(0deg); opacity: 1; }
+    .ami-lotus-svg.stage-5 .ami-petal-outer-l { transform: rotate(3deg); opacity: 0.92; }
+    .ami-lotus-svg.stage-5 .ami-petal-outer-r { transform: rotate(-3deg); opacity: 0.92; }
+
+    /* Stage 6 (佛 - FULL RADIANT BLOOM!) */
+    .ami-lotus-svg.stage-6 {
+      opacity: 1;
+      transform: scale(1.14);
+      filter: drop-shadow(0 0 14px #ffffff)
+              drop-shadow(0 0 28px var(--ami-color))
+              drop-shadow(0 0 54px var(--ami-glow));
+    }
+    .ami-lotus-svg.stage-6 .ami-petal-center  { fill-opacity: 0.38; }
+    .ami-lotus-svg.stage-6 .ami-petal-inner-l { transform: rotate(-4deg); opacity: 1; fill-opacity: 0.28; }
+    .ami-lotus-svg.stage-6 .ami-petal-inner-r { transform: rotate(4deg); opacity: 1; fill-opacity: 0.28; }
+    .ami-lotus-svg.stage-6 .ami-petal-mid-l   { transform: rotate(-6deg); opacity: 1; fill-opacity: 0.22; }
+    .ami-lotus-svg.stage-6 .ami-petal-mid-r   { transform: rotate(6deg); opacity: 1; fill-opacity: 0.22; }
+    .ami-lotus-svg.stage-6 .ami-petal-outer-l { transform: rotate(-8deg); opacity: 1; fill-opacity: 0.18; }
+    .ami-lotus-svg.stage-6 .ami-petal-outer-r { transform: rotate(8deg); opacity: 1; fill-opacity: 0.18; }
+
+    /* 6 Characters Row Below Lotus */
+    .six-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(6px, 2vw, 10px);
+      width: 100%;
+      z-index: 3;
+      flex-shrink: 0;
+      margin-bottom: 6px;
+    }
+
+    .char-tile {
+      aspect-ratio: 1 / 1.18;
+      border-radius: 14px;
+      background: rgba(8, 10, 16, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .char-tile:active {
+      transform: scale(0.93);
+    }
+
+    .char-glyph {
+      font-size: clamp(23px, 6.4vw, 34px);
+      font-weight: 800;
+      color: rgba(244, 249, 255, 0.28);
+      line-height: 1.1;
+      transition: all 0.22s ease;
+    }
+
+    .char-num {
+      font-size: 9px;
+      color: #5b6a82;
+      margin-top: 3px;
+    }
+
+    .char-tile.next {
+      border-color: var(--ami-color);
+      box-shadow: 0 0 12px var(--ami-glow);
+      animation: nextPulse 1.8s ease-in-out infinite;
+    }
+
+    .char-tile.next .char-glyph {
+      color: var(--ami-color);
+      text-shadow: 0 0 10px var(--ami-glow);
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .char-tile.lit {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--ami-color);
+      box-shadow: 0 0 15px var(--ami-glow);
+      transform: translateY(-2px);
+    }
+
+    .char-tile.lit .char-glyph {
+      color: #ffffff;
+      text-shadow: 0 0 10px var(--ami-color), 0 0 20px var(--ami-glow);
+    }
+
+    .char-tile.lit .char-num {
+      color: var(--ami-color);
+    }
+
+    .six-grid.bloom .char-tile {
+      border-color: var(--ami-color);
+      box-shadow: 0 0 22px var(--ami-glow);
+      transform: scale(1.05);
+    }
+
+    .ami-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 4;
+      flex-shrink: 0;
+    }
+
+    .ami-hint {
+      font-size: 12px;
+      color: var(--ami-color);
+      text-shadow: 0 0 8px var(--ami-glow);
+      transition: color 0.35s ease;
+    }
+
+    /* ====================================================================
+       MODALS & TOAST
+       ==================================================================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 85dvh;
+      background: #06080d;
+      border: 1px solid var(--cyan);
+      border-radius: 20px;
+      box-shadow: 0 0 28px rgba(0, 243, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .p-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--elevated);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .p-item.active {
+      border-color: var(--pink);
+      box-shadow: 0 0 14px rgba(255, 110, 199, 0.25);
+    }
+
+    .p-item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .p-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--cyan);
+      background: rgba(0, 243, 255, 0.14);
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      border-color: var(--gold);
+      background: rgba(255, 215, 0, 0.14);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      border-color: rgba(255, 90, 110, 0.5);
+      background: rgba(255, 90, 110, 0.1);
+      color: #ff6b7d;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: #020306;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 11px;
+      padding: 10px 11px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .note-box {
+      background: rgba(255, 215, 0, 0.07);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #f4e8c1;
+    }
+
+    .hist-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: var(--elevated);
+      border-radius: 11px;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: #080c14;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body style="background:#000000; color:#ffffff; margin:0; padding:0;">
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M18 46 C8 40, 6 28, 12 20 C19 24, 23 35, 25 46 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M46 46 C56 40, 58 28, 52 20 C45 24, 41 35, 39 46 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M32 8 C24 20, 24 35, 32 47 C40 35, 40 20, 32 8 Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M14 51 Q32 57 50 51" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-title">莲华念诵 · Lotus Tracker</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn sound-on" id="btnSound" title="磬声开关">磬·开</button>
+        <button type="button" class="icon-btn" id="btnHistory" title="每日记录">记录</button>
+        <button type="button" class="icon-btn" id="btnSettings" title="目标设置">目标</button>
+        <button type="button" class="icon-btn" id="btnBackup" title="备份与恢复">
+          <span>备份</span>
+          <span class="backup-dot" id="backupDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Practice Selector -->
+    <div class="practice-bar" id="btnSwitchPractice" role="button" tabindex="0">
+      <div class="practice-bar-left">
+        <span class="practice-label">当前修持</span>
+        <span class="practice-name" id="activeTitle">往生咒</span>
+      </div>
+      <span class="practice-switch-tag">切换 ▾</span>
+    </div>
+
+    <!-- 3-Tab Navigation -->
+    <nav class="tab-nav">
+      <button type="button" class="tab-btn active" id="tabAmitabha">念佛 · Amitabha</button>
+      <button type="button" class="tab-btn" id="tabTracker">计数 · Tracker</button>
+      <button type="button" class="tab-btn" id="tabReference">经文 · Scripture</button>
+    </nav>
+
+    <!-- ====================================================================
+         TAB 1: PURE PULSATING LOTUS TRACKER (NO SUTRA TEXT)
+         ==================================================================== -->
+    <section class="view" id="viewTracker">
+      <div class="lotus-stage">
+        <button type="button" class="lotus-btn" id="btnLotusTap" aria-label="轻触莲华计数 +1">
+          <div class="lotus-halo"></div>
+          <div class="lotus-ripple" id="lotusRipple"></div>
+          <div class="plus-float" id="plusFloat">+1</div>
+
+          <!-- Sacred Buddhist Lotus SVG -->
+          <svg class="lotus-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="116" r="102" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 6" opacity="0.45"/>
+            <path d="M90 162 C52 162, 24 142, 16 116 C38 112, 66 126, 98 156 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M150 162 C188 162, 216 142, 224 116 C202 112, 174 126, 142 156 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M92 157 Q56 140 24 120" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+            <path d="M148 157 Q184 140 216 120" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+            <path d="M98 162 C64 150, 44 120, 44 86 C66 90, 88 116, 108 158 Z" fill="currentColor" fill-opacity="0.11" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M142 162 C176 150, 196 120, 196 86 C174 90, 152 116, 132 158 Z" fill="currentColor" fill-opacity="0.11" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M102 158 Q74 126 50 93" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+            <path d="M138 158 Q166 126 190 93" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+            <path d="M108 162 C82 140, 74 100, 82 60 C98 74, 110 112, 116 160 Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M132 162 C158 140, 166 100, 158 60 C142 74, 130 112, 124 160 Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M111 156 Q96 112 85 68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+            <path d="M129 156 Q144 112 155 68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+            <path d="M120 34 C96 72, 94 124, 120 164 C146 124, 144 72, 120 34 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M120 48 L120 152" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-linecap="round"/>
+            <path d="M74 162 C88 150, 106 152, 120 165 C104 174, 86 172, 74 162 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M166 162 C152 150, 134 152, 120 165 C136 174, 154 172, 166 162 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M104 165 Q120 156 136 165 Q120 177 104 165 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M54 182 Q120 194 186 182" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+            <path d="M78 192 Q120 201 162 192" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="120" cy="22" r="2.4" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="lotus-hint">轻触莲华 · 计一遍 (+1)</div>
+      </div>
+
+      <div class="quick-row">
+        <button type="button" class="quick-btn undo" id="btnMinus1">-1 误触撤销</button>
+        <button type="button" class="quick-btn mala" id="btnPlus108">+108 一串念珠</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-lbl">今日计数</div>
+            <div class="stat-val c-today" id="statToday">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">累计总数</div>
+            <div class="stat-val c-total" id="statTotal">0</div>
+          </div>
+          <div class="stat-box" id="statGoalBox" title="点击修改总目标">
+            <div class="stat-lbl">总目标 ✎</div>
+            <div class="stat-val c-goal" id="statGoal">100,000</div>
+          </div>
+        </div>
+        <div class="bar-meta">
+          <span id="barRemain">距离目标还差 100,000 遍</span>
+          <span class="bar-pct" id="barPct">0.00%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="barFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: SEPARATE REFERENCE PAGE
+         ==================================================================== -->
+    <section class="view" id="viewReference">
+      <div class="ref-card">
+        <div class="ref-head">
+          <div class="ref-title" id="refHeading">往生咒 · 参考经文</div>
+          <div class="ref-tools">
+            <button type="button" class="mini-btn" id="btnFontMinus">A-</button>
+            <button type="button" class="mini-btn" id="btnFontPlus">A+</button>
+            <button type="button" class="mini-btn" id="btnEditRef">✎ 编辑经文</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <div class="ref-text" id="refText"></div>
+          <div class="ref-empty" id="refEmpty" style="display:none;">
+            <p>此处为独立参考经文页，便于持诵忘词时随时查阅。<br/>当前尚未录入「<span id="refEmptyTitle">往生咒</span>」的参考文本。</p>
+            <button type="button" class="btn-primary" style="max-width:210px;" id="btnEmptyEdit">✎ 粘贴或输入经文</button>
+          </div>
+          <div class="ref-editor" id="refEditor">
+            <textarea class="ref-textarea" id="refTextarea" placeholder="请在此粘贴或输入简体中文经咒全文，保存后将永久存储于本地及备份文件中…"></textarea>
+            <div class="two-col">
+              <button type="button" class="mini-btn" style="height:40px;" id="btnCancelRef">取消</button>
+              <button type="button" class="btn-primary" style="padding:0;height:40px;" id="btnSaveRef">保存经文</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="back-btn" id="btnBackTracker">返回计数 →</button>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: AMITABHA PROGRESSIVE LOTUS BLOOM + 6 CHARACTERS BELOW
+         ==================================================================== -->
+    <section class="view active" id="viewAmitabha">
+      <div class="ami-stage">
+        <div class="ami-top">
+          <span class="step-badge" id="amiStepBadge">心念莲开 · 0 / 6</span>
+          <div class="rhythm-controls">
+            <div class="spd-group" id="spdGroup">
+              <button type="button" class="spd-btn" data-ms="830">慢</button>
+              <button type="button" class="spd-btn active" data-ms="580">适中</button>
+              <button type="button" class="spd-btn" data-ms="400">稍快</button>
+            </div>
+            <button type="button" class="rhythm-toggle" id="btnRhythmToggle">节奏引导</button>
+          </div>
+        </div>
+
+        <!-- Upper Progressive Blooming Lotus -->
+        <div class="ami-lotus-area" id="amiLotusArea" title="轻触莲华或下方六字依次点亮">
+          <div class="ami-halo" id="amiHalo"></div>
+          <div class="ami-ripple" id="amiRipple"></div>
+          <div class="ami-plus" id="amiPlus">+1</div>
+
+          <svg class="ami-lotus-svg stage-0" id="amiLotusSvg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="116" r="102" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 6" opacity="0.45"/>
+            <!-- Outer Petals -->
+            <g class="ami-petal-outer-l">
+              <path d="M90 162 C52 162, 24 142, 16 116 C38 112, 66 126, 98 156 Z" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M92 157 Q56 140 24 120" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+            </g>
+            <g class="ami-petal-outer-r">
+              <path d="M150 162 C188 162, 216 142, 224 116 C202 112, 174 126, 142 156 Z" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M148 157 Q184 140 216 120" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+            </g>
+            <!-- Mid Petals -->
+            <g class="ami-petal-mid-l">
+              <path d="M98 162 C64 150, 44 120, 44 86 C66 90, 88 116, 108 158 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M102 158 Q74 126 50 93" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+            </g>
+            <g class="ami-petal-mid-r">
+              <path d="M142 162 C176 150, 196 120, 196 86 C174 90, 152 116, 132 158 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M138 158 Q166 126 190 93" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+            </g>
+            <!-- Inner Petals -->
+            <g class="ami-petal-inner-l">
+              <path d="M108 162 C82 140, 74 100, 82 60 C98 74, 110 112, 116 160 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M111 156 Q96 112 85 68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+            </g>
+            <g class="ami-petal-inner-r">
+              <path d="M132 162 C158 140, 166 100, 158 60 C142 74, 130 112, 124 160 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M129 156 Q144 112 155 68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+            </g>
+            <!-- Center Petal -->
+            <g class="ami-petal-center">
+              <path d="M120 34 C96 72, 94 124, 120 164 C146 124, 144 72, 120 34 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M120 48 L120 152" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" stroke-linecap="round"/>
+            </g>
+            <!-- Base Calyx & Ripples -->
+            <g class="ami-petal-base">
+              <path d="M74 162 C88 150, 106 152, 120 165 C104 174, 86 172, 74 162 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M166 162 C152 150, 134 152, 120 165 C136 174, 154 172, 166 162 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M104 165 Q120 156 136 165 Q120 177 104 165 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M54 182 Q120 194 186 182" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+              <path d="M78 192 Q120 201 162 192" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 6 Characters Positioned Below Lotus -->
+        <div class="six-grid" id="sixGrid">
+          <div class="char-tile next" data-idx="0"><span class="char-glyph">南</span><span class="char-num">一</span></div>
+          <div class="char-tile" data-idx="1"><span class="char-glyph">无</span><span class="char-num">二</span></div>
+          <div class="char-tile" data-idx="2"><span class="char-glyph">阿</span><span class="char-num">三</span></div>
+          <div class="char-tile" data-idx="3"><span class="char-glyph">弥</span><span class="char-num">四</span></div>
+          <div class="char-tile" data-idx="4"><span class="char-glyph">陀</span><span class="char-num">五</span></div>
+          <div class="char-tile" data-idx="5"><span class="char-glyph">佛</span><span class="char-num">六</span></div>
+        </div>
+
+        <div class="ami-foot">
+          <span class="ami-hint" id="amiHint">依次轻触「南无阿弥陀佛」，莲华渐开圆满 +1</span>
+          <button type="button" class="mini-btn" id="btnResetChars">重置</button>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-lbl">今日佛号</div>
+            <div class="stat-val c-today" id="amiToday">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">累计佛号</div>
+            <div class="stat-val c-total" id="amiTotal">0</div>
+          </div>
+          <div class="stat-box" id="amiGoalBox" title="点击修改佛号总目标">
+            <div class="stat-lbl">佛号总目标 ✎</div>
+            <div class="stat-val c-goal" id="amiGoal">100,000</div>
+          </div>
+        </div>
+        <div class="bar-meta">
+          <span id="amiRemain">南无阿弥陀佛 · 距离目标还差 100,000 遍</span>
+          <span class="bar-pct" id="amiPct">0.00%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="amiFill"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: Practice Switcher -->
+  <div class="modal-bg" id="modalPractice">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">持诵项目 · 切换与新增</span>
+        <button type="button" class="close-btn" data-close="modalPractice">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="practiceList" style="display:flex;flex-direction:column;gap:9px;"></div>
+        <button type="button" class="btn-primary" id="btnAddPractice">+ 新增持诵项目</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Goal & Baseline Settings -->
+  <div class="modal-bg" id="modalEdit">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" id="editHeading">设置总目标与累计基数</span>
+        <button type="button" class="close-btn" data-close="modalEdit">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="editTitle">经咒名称</label>
+          <input type="text" id="editTitle" placeholder="例如：心经" />
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="editGoal">最终总目标（遍数）</label>
+            <input type="number" id="editGoal" min="1" step="1" />
+          </div>
+          <div class="field">
+            <label for="editTotal">当前累计总遍数</label>
+            <input type="number" id="editTotal" min="0" step="1" />
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="btnSaveEdit">保存设置</button>
+        <button type="button" class="btn-primary btn-danger" id="btnDeleteEdit" style="display:none;">删除此项目</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: History -->
+  <div class="modal-bg" id="modalHistory">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">每日持诵与累计记录</span>
+        <button type="button" class="close-btn" data-close="modalHistory">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="histSelect">筛选项目</label>
+          <select id="histSelect"></select>
+        </div>
+        <div class="two-col">
+          <div class="stat-box">
+            <div class="stat-lbl">累计持诵天数</div>
+            <div class="stat-val c-today" id="histDays">0 天</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">所选项目总遍数</div>
+            <div class="stat-val c-total" id="histSum">0</div>
+          </div>
+        </div>
+        <div id="histList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup & Restore -->
+  <div class="modal-bg" id="modalBackup">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" style="color:var(--gold);">终身数据备份与提醒</span>
+        <button type="button" class="close-btn" data-close="modalBackup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="note-box">
+          <strong>终身保存提示：</strong><br/>
+          本应用为 100% 单文件离线程序，请将此 HTML 文件永久保存在您的设备或云盘中。定期点击<strong>「保存备份 (.json)」</strong>导出单一备份文件；更换设备时点击<strong>「恢复备份 (.json)」</strong>即可无缝延续所有项目与累计遍数。
+        </div>
+        <div class="stat-box" style="text-align:left;padding:11px;">
+          <div class="stat-lbl">距离上次备份已新增持诵</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
+            <span class="stat-val c-goal" id="backupSince">0 遍</span>
+            <span style="font-size:11px;color:var(--muted);" id="backupLastDate">尚未导出备份</span>
+          </div>
+        </div>
+        <button type="button" class="btn-primary btn-gold" id="btnExport">⬇ 保存备份 (.json)</button>
+        <input type="file" id="importInput" accept=".json,application/json" style="display:none;" />
+        <button type="button" class="btn-primary" id="btnImport">⬆ 恢复备份 (.json)</button>
+        <div class="field">
+          <label for="reminderSelect">备份提醒阈值</label>
+          <select id="reminderSelect">
+            <option value="500">每新增 500 遍提醒</option>
+            <option value="1000">每新增 1,000 遍提醒</option>
+            <option value="3000">每新增 3,000 遍提醒</option>
+            <option value="5000">每新增 5,000 遍提醒</option>
+            <option value="0">关闭提醒</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PALETTE = [
+        { hex: "#00F3FF", glow: "rgba(0, 243, 255, 0.58)" },
+        { hex: "#FF6EC7", glow: "rgba(255, 110, 199, 0.60)" },
+        { hex: "#FFD700", glow: "rgba(255, 215, 0, 0.60)" },
+        { hex: "#BD00FF", glow: "rgba(189, 0, 255, 0.60)" },
+        { hex: "#00FF9D", glow: "rgba(0, 255, 157, 0.58)" },
+        { hex: "#FF5E7E", glow: "rgba(255, 94, 126, 0.60)" },
+        { hex: "#38BDF8", glow: "rgba(56, 189, 248, 0.60)" },
+        { hex: "#FF9F1C", glow: "rgba(255, 159, 28, 0.60)" }
+      ];
+
+      const STORAGE_KEY = "neon_lotus_mantra_tracker_v5";
+      const AMI_ID = "p_namo_amituofo";
+
+      const DEFAULTS = [
+        { id: "p_wangshengzhou", title: "往生咒", goal: 100000, total: 0, text: "" },
+        { id: "p_xinjing", title: "心经", goal: 10000, total: 0, text: "" },
+        { id: "p_dabeizhou", title: "大悲咒", goal: 10000, total: 0, text: "" },
+        { id: "p_amituojing", title: "佛说阿弥陀经", goal: 1000, total: 0, text: "" },
+        { id: "p_puguangmingzang", title: "大乘离文字普光明藏经", goal: 1000, total: 0, text: "" },
+        { id: AMI_ID, title: "南无阿弥陀佛", goal: 100000, total: 0, text: "南无阿弥陀佛" }
+      ];
+
+      let state = {
+        activeId: AMI_ID,
+        activeTab: "amitabha",
+        practices: JSON.parse(JSON.stringify(DEFAULTS)),
+        dailyLogs: {},
+// ... existing code ... -->
+      window.addEventListener("DOMContentLoaded", () => {
+        load();
+        switchTab("amitabha");
+      });
+    })();
+  </script>
+</body>
+</html>
