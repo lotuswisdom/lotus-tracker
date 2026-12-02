@@ -250,8 +250,8 @@
 
     .lotus-btn {
       position: relative;
-      width: clamp(210px, 52vw, 275px);
-      height: clamp(210px, 52vw, 275px);
+      width: clamp(200px, 50vw, 265px);
+      height: clamp(200px, 50vw, 265px);
       border-radius: 50%;
       background: transparent;
       border: none;
@@ -349,18 +349,18 @@
 
     .quick-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .quick-btn {
-      height: 44px;
-      border-radius: 14px;
+      height: 42px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -383,6 +383,16 @@
     .quick-btn.mala:hover {
       border-color: var(--gold);
       box-shadow: 0 0 14px rgba(255, 215, 0, 0.3);
+    }
+
+    .quick-btn.custom {
+      border-color: rgba(0, 243, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .quick-btn.custom:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.3);
     }
 
     .progress-card {
@@ -676,8 +686,8 @@
 
     .ami-halo {
       position: absolute;
-      width: clamp(140px, 38vw, 195px);
-      height: clamp(140px, 38vw, 195px);
+      width: clamp(135px, 36vw, 185px);
+      height: clamp(135px, 36vw, 185px);
       border-radius: 50%;
       background: radial-gradient(circle, var(--ami-glow) 0%, transparent 70%);
       opacity: 0.16;
@@ -688,8 +698,8 @@
 
     .ami-ripple {
       position: absolute;
-      width: clamp(140px, 38vw, 195px);
-      height: clamp(140px, 38vw, 195px);
+      width: clamp(135px, 36vw, 185px);
+      height: clamp(135px, 36vw, 185px);
       border-radius: 50%;
       border: 2px solid var(--ami-color);
       box-shadow: 0 0 22px var(--ami-color);
@@ -723,8 +733,8 @@
     }
 
     .ami-lotus-svg {
-      width: clamp(150px, 40vw, 205px);
-      height: clamp(150px, 40vw, 205px);
+      width: clamp(145px, 38vw, 195px);
+      height: clamp(145px, 38vw, 195px);
       color: var(--ami-color);
       opacity: 0.36;
       transform: scale(0.78);
@@ -916,16 +926,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       z-index: 4;
       flex-shrink: 0;
     }
 
     .ami-hint {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ami-color);
       text-shadow: 0 0 8px var(--ami-glow);
       transition: color 0.35s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ami-foot-btns {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     /* MODALS & TOAST */
@@ -1040,6 +1059,27 @@
       border-color: rgba(255, 90, 110, 0.5);
       background: rgba(255, 90, 110, 0.1);
       color: #ff6b7d;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .preset-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:active {
+      transform: scale(0.95);
     }
 
     .field {
@@ -1223,8 +1263,11 @@
         </div>
 
         <div class="ami-foot">
-          <span class="ami-hint" id="amiHint">依次轻触「南无阿弥陀佛」，莲华渐开圆满 +1</span>
-          <button type="button" class="mini-btn" id="btnResetChars">重置</button>
+          <span class="ami-hint" id="amiHint">依次轻触六字，莲华渐开圆满 +1</span>
+          <div class="ami-foot-btns">
+            <button type="button" class="mini-btn" style="border-color:rgba(255,215,0,0.4);color:var(--gold);" id="btnAmiCustom">+ 自定义</button>
+            <button type="button" class="mini-btn" id="btnResetChars">重置</button>
+          </div>
         </div>
       </div>
 
@@ -1289,8 +1332,9 @@
       </div>
 
       <div class="quick-row">
-        <button type="button" class="quick-btn undo" id="btnMinus1">-1 误触撤销</button>
-        <button type="button" class="quick-btn mala" id="btnPlus108">+108 一串念珠</button>
+        <button type="button" class="quick-btn undo" id="btnMinus1">-1 撤销</button>
+        <button type="button" class="quick-btn mala" id="btnPlus108">+108 念珠</button>
+        <button type="button" class="quick-btn custom" id="btnTrackerCustom">+ 自定义</button>
       </div>
 
       <div class="progress-card">
@@ -1346,6 +1390,36 @@
       </div>
       <button type="button" class="back-btn" id="btnBackTracker">返回计数 →</button>
     </section>
+  </div>
+
+  <!-- MODAL: Custom Lump-Sum Add / Subtract -->
+  <div class="modal-bg" id="modalCustomAdd">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" id="customModalTitle">批量增减遍数</span>
+        <button type="button" class="close-btn" data-close="modalCustomAdd">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="customTargetId" />
+        <div class="note-box" style="padding:9px 11px;">
+          将其他设备或实体念珠持诵的遍数一次性并入「<strong id="customPracticeName" style="color:var(--gold);">南无阿弥陀佛</strong>」，将同步计入今日与累计总数。
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-add="108">+108</button>
+          <button type="button" class="preset-btn" data-add="500">+500</button>
+          <button type="button" class="preset-btn" data-add="1000">+1,000</button>
+          <button type="button" class="preset-btn" data-add="3000">+3,000</button>
+        </div>
+        <div class="field">
+          <label for="customAmountInput">输入自定义遍数</label>
+          <input type="number" id="customAmountInput" min="1" step="1" inputmode="numeric" placeholder="例如：540 或 2000" />
+        </div>
+        <div class="two-col">
+          <button type="button" class="btn-primary btn-danger" id="btnConfirmCustomSub">- 减去此遍数</button>
+          <button type="button" class="btn-primary btn-gold" id="btnConfirmCustomAdd">+ 加入计数</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: Practice Switcher -->
@@ -1759,7 +1833,7 @@
         rip.classList.add("animate");
 
         const pf = $("plusFloat");
-        pf.textContent = "+" + delta;
+        pf.textContent = "+" + fmt(delta);
         pf.classList.remove("show");
         void pf.offsetWidth;
         pf.classList.add("show");
@@ -1784,6 +1858,7 @@
           rip.classList.add("animate");
 
           const pf = $("amiPlus");
+          pf.textContent = "+1";
           pf.classList.remove("show");
           void pf.offsetWidth;
           pf.classList.add("show");
@@ -1828,6 +1903,30 @@
 
       function closeModal(id) {
         $(id).classList.remove("open");
+      }
+
+      function openCustomAddModal(practiceId) {
+        const p = getPractice(practiceId);
+        $("customTargetId").value = p.id;
+        $("customPracticeName").textContent = p.title;
+        $("customModalTitle").textContent = p.title + " · 批量增减遍数";
+        $("customAmountInput").value = "";
+        openModal("modalCustomAdd");
+        setTimeout(() => $("customAmountInput").focus(), 60);
+      }
+
+      function applyCustomDelta(sign) {
+        const targetId = $("customTargetId").value || state.activeId;
+        const val = parseInt($("customAmountInput").value, 10);
+        if (!val || val <= 0) {
+          showToast("请输入大于 0 的遍数");
+          return;
+        }
+        const delta = sign * val;
+        addCount(targetId, delta);
+        closeModal("modalCustomAdd");
+        playChime(sign > 0 ? 660 : 420);
+        showToast((sign > 0 ? "已加入 +" : "已减去 -") + fmt(val) + " 遍");
       }
 
       function openPracticeModal() {
@@ -1995,6 +2094,7 @@
         $("btnLotusTap").addEventListener("click", () => triggerTrackerTap(1));
         $("btnMinus1").addEventListener("click", () => addCount(state.activeId, -1));
         $("btnPlus108").addEventListener("click", () => triggerTrackerTap(108));
+        $("btnTrackerCustom").addEventListener("click", () => openCustomAddModal(state.activeId));
 
         // Amitabha controls
         $("amiLotusArea").addEventListener("click", advanceAmitabhaStep);
@@ -2004,6 +2104,8 @@
             advanceAmitabhaStep();
           });
         });
+
+        $("btnAmiCustom").addEventListener("click", () => openCustomAddModal(AMI_ID));
 
         $("btnResetChars").addEventListener("click", () => {
           amiStep = 0;
@@ -2023,6 +2125,20 @@
             rhythmMs = parseInt(btn.dataset.ms, 10) || 580;
             if (rhythmTimer) startRhythm();
           });
+        });
+
+        // Custom Lump-Sum Modal controls
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const addVal = parseInt(btn.dataset.add, 10) || 0;
+            const cur = parseInt($("customAmountInput").value, 10) || 0;
+            $("customAmountInput").value = cur + addVal;
+          });
+        });
+        $("btnConfirmCustomAdd").addEventListener("click", () => applyCustomDelta(1));
+        $("btnConfirmCustomSub").addEventListener("click", () => applyCustomDelta(-1));
+        $("customAmountInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") applyCustomDelta(1);
         });
 
         // Scripture controls
