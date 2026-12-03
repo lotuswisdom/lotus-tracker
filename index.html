@@ -3,7 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>莲华念诵 · Lotus Tracker</title>
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000000'/%3E%3Ccircle cx='256' cy='256' r='190' fill='%2300f3ff' fill-opacity='0.14'/%3E%3Cg fill='none' stroke='%2300f3ff' stroke-width='10' stroke-linejoin='round'%3E%3Cpath d='M196 346 C116 346, 58 304, 42 250 C88 242, 146 270, 212 334 Z' fill='%23ff6ec7' fill-opacity='0.22' stroke='%23ff6ec7'/%3E%3Cpath d='M316 346 C396 346, 454 304, 470 250 C424 242, 366 270, 300 334 Z' fill='%23ff6ec7' fill-opacity='0.22' stroke='%23ff6ec7'/%3E%3Cpath d='M212 346 C142 320, 100 258, 100 186 C146 194, 192 250, 232 338 Z' fill='%2300f3ff' fill-opacity='0.25'/%3E%3Cpath d='M300 346 C370 320, 412 258, 412 186 C366 194, 320 250, 280 338 Z' fill='%2300f3ff' fill-opacity='0.25'/%3E%3Cpath d='M232 346 C178 300, 162 216, 178 132 C212 162, 236 242, 248 342 Z' fill='%23ff6ec7' fill-opacity='0.3' stroke='%23ff6ec7'/%3E%3Cpath d='M280 346 C334 300, 350 216, 334 132 C300 162, 276 242, 264 342 Z' fill='%23ff6ec7' fill-opacity='0.3' stroke='%23ff6ec7'/%3E%3Cpath d='M256 76 C206 156, 202 266, 256 350 C310 266, 306 156, 256 76 Z' fill='%23ffd700' fill-opacity='0.38' stroke='%23ffd700' stroke-width='11'/%3E%3Cpath d='M124 388 Q256 414 388 388' stroke='%2300f3ff' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="appManifest" rel="manifest" href="" />
+  <script>
+    (function setupLuminousLotusIcon() {
+      try {
+        var canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        var ctx = canvas.getContext("2d");
+
+        // Pure OLED black background
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Ambient radial aura
+        var aura = ctx.createRadialGradient(256, 248, 24, 256, 248, 220);
+        aura.addColorStop(0, "rgba(255, 215, 0, 0.34)");
+        aura.addColorStop(0.45, "rgba(255, 110, 199, 0.22)");
+        aura.addColorStop(0.8, "rgba(0, 243, 255, 0.12)");
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Subtle sacred halo ring
+        ctx.save();
+        ctx.strokeStyle = "rgba(0, 243, 255, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 12]);
+        ctx.beginPath();
+        ctx.arc(256, 246, 206, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        function drawPetal(pathFn, strokeColor, fillColor, glowColor) {
+          ctx.save();
+          ctx.shadowColor = glowColor;
+          ctx.shadowBlur = 24;
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          ctx.lineWidth = 7.5;
+          ctx.strokeStyle = strokeColor;
+          ctx.fillStyle = fillColor;
+          ctx.beginPath();
+          pathFn(ctx);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Outer petals (Neon Pink)
+        drawPetal(function (c) {
+          c.moveTo(192, 344);
+          c.bezierCurveTo(112, 344, 54, 302, 38, 248);
+          c.bezierCurveTo(84, 240, 142, 268, 208, 332);
+          c.closePath();
+        }, "#FF6EC7", "rgba(255, 110, 199, 0.18)", "rgba(255, 110, 199, 0.9)");
+
+        drawPetal(function (c) {
+          c.moveTo(320, 344);
+          c.bezierCurveTo(400, 344, 458, 302, 474, 248);
+          c.bezierCurveTo(428, 240, 370, 268, 304, 332);
+          c.closePath();
+        }, "#FF6EC7", "rgba(255, 110, 199, 0.18)", "rgba(255, 110, 199, 0.9)");
+
+        // Mid petals (Electric Cyan)
+        drawPetal(function (c) {
+          c.moveTo(208, 344);
+          c.bezierCurveTo(138, 318, 96, 256, 96, 184);
+          c.bezierCurveTo(142, 192, 188, 248, 228, 336);
+          c.closePath();
+        }, "#00F3FF", "rgba(0, 243, 255, 0.22)", "rgba(0, 243, 255, 0.95)");
+
+        drawPetal(function (c) {
+          c.moveTo(304, 344);
+          c.bezierCurveTo(374, 318, 416, 256, 416, 184);
+          c.bezierCurveTo(370, 192, 324, 248, 284, 336);
+          c.closePath();
+        }, "#00F3FF", "rgba(0, 243, 255, 0.22)", "rgba(0, 243, 255, 0.95)");
+
+        // Inner petals (Luminous Magenta-Violet)
+        drawPetal(function (c) {
+          c.moveTo(230, 344);
+          c.bezierCurveTo(176, 298, 160, 214, 176, 130);
+          c.bezierCurveTo(210, 160, 234, 240, 246, 340);
+          c.closePath();
+        }, "#FF85D0", "rgba(255, 110, 199, 0.28)", "rgba(255, 110, 199, 0.95)");
+
+        drawPetal(function (c) {
+          c.moveTo(282, 344);
+          c.bezierCurveTo(336, 298, 352, 214, 336, 130);
+          c.bezierCurveTo(302, 160, 278, 240, 266, 340);
+          c.closePath();
+        }, "#FF85D0", "rgba(255, 110, 199, 0.28)", "rgba(255, 110, 199, 0.95)");
+
+        // Center Crown Petal (Radiant Gold)
+        drawPetal(function (c) {
+          c.moveTo(256, 72);
+          c.bezierCurveTo(206, 152, 202, 262, 256, 348);
+          c.bezierCurveTo(310, 262, 306, 152, 256, 72);
+          c.closePath();
+        }, "#FFD700", "rgba(255, 215, 0, 0.36)", "rgba(255, 215, 0, 1)");
+
+        // Water ripples & bindu star
+        ctx.save();
+        ctx.shadowColor = "#00F3FF";
+        ctx.shadowBlur = 18;
+        ctx.strokeStyle = "#00F3FF";
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(118, 386);
+        ctx.quadraticCurveTo(256, 412, 394, 386);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(168, 408);
+        ctx.quadraticCurveTo(256, 426, 344, 408);
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFD700";
+        ctx.shadowColor = "#FFD700";
+        ctx.beginPath();
+        ctx.arc(256, 46, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        var pngUrl = canvas.toDataURL("image/png");
+        document.getElementById("appleTouchIcon").href = pngUrl;
+
+        var manifestObj = {
+          name: "莲华念诵 · Lotus Tracker",
+          short_name: "莲华念诵",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#000000",
+          theme_color: "#000000",
+          icons: [
+            { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        var manifestHref = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+        document.getElementById("appManifest").href = manifestHref;
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #000000;
