@@ -1345,7 +1345,6 @@
           <span class="ami-hint" id="amiHint">依次轻触六字，莲华渐开圆满 +1</span>
           <div class="ami-foot-btns">
             <button type="button" class="mini-btn" style="border-color:rgba(255,215,0,0.4);color:var(--gold);" id="btnAmiCustom">+ 自定义</button>
-            <button type="button" class="mini-btn" id="btnResetChars">重置</button>
           </div>
         </div>
       </div>
@@ -2248,12 +2247,6 @@
         });
 
         $("btnAmiCustom").addEventListener("click", () => openCustomAddModal(AMI_ID));
-
-        $("btnResetChars").addEventListener("click", () => {
-          amiStep = 0;
-          amiBlooming = false;
-          renderAmitabha();
-        });
 
         $("btnRhythmToggle").addEventListener("click", () => {
           if (rhythmTimer) stopRhythm();
