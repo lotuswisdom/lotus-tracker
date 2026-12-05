@@ -19,11 +19,9 @@
         canvas.height = 512;
         var ctx = canvas.getContext("2d");
 
-        // Pure OLED black background
         ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, 512, 512);
 
-        // Ambient radial aura
         var aura = ctx.createRadialGradient(256, 248, 24, 256, 248, 220);
         aura.addColorStop(0, "rgba(255, 215, 0, 0.34)");
         aura.addColorStop(0.45, "rgba(255, 110, 199, 0.22)");
@@ -32,7 +30,6 @@
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, 512, 512);
 
-        // Subtle sacred halo ring
         ctx.save();
         ctx.strokeStyle = "rgba(0, 243, 255, 0.45)";
         ctx.lineWidth = 3;
@@ -58,7 +55,6 @@
           ctx.restore();
         }
 
-        // Outer petals (Neon Pink)
         drawPetal(function (c) {
           c.moveTo(192, 344);
           c.bezierCurveTo(112, 344, 54, 302, 38, 248);
@@ -73,7 +69,6 @@
           c.closePath();
         }, "#FF6EC7", "rgba(255, 110, 199, 0.18)", "rgba(255, 110, 199, 0.9)");
 
-        // Mid petals (Electric Cyan)
         drawPetal(function (c) {
           c.moveTo(208, 344);
           c.bezierCurveTo(138, 318, 96, 256, 96, 184);
@@ -88,7 +83,6 @@
           c.closePath();
         }, "#00F3FF", "rgba(0, 243, 255, 0.22)", "rgba(0, 243, 255, 0.95)");
 
-        // Inner petals (Luminous Magenta-Violet)
         drawPetal(function (c) {
           c.moveTo(230, 344);
           c.bezierCurveTo(176, 298, 160, 214, 176, 130);
@@ -103,7 +97,6 @@
           c.closePath();
         }, "#FF85D0", "rgba(255, 110, 199, 0.28)", "rgba(255, 110, 199, 0.95)");
 
-        // Center Crown Petal (Radiant Gold)
         drawPetal(function (c) {
           c.moveTo(256, 72);
           c.bezierCurveTo(206, 152, 202, 262, 256, 348);
@@ -111,7 +104,6 @@
           c.closePath();
         }, "#FFD700", "rgba(255, 215, 0, 0.36)", "rgba(255, 215, 0, 1)");
 
-        // Water ripples & bindu star
         ctx.save();
         ctx.shadowColor = "#00F3FF";
         ctx.shadowBlur = 18;
@@ -756,58 +748,14 @@
     .ami-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 6px;
       z-index: 4;
       flex-shrink: 0;
     }
 
-    .step-badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ami-color);
-      text-shadow: 0 0 10px var(--ami-glow);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 4px 10px;
-      transition: color 0.35s ease;
-    }
-
-    .rhythm-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .spd-group {
-      display: none;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .spd-group.show {
-      display: flex;
-    }
-
-    .spd-btn {
-      padding: 4px 7px;
-      border-radius: 8px;
-      background: #020306;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .spd-btn.active {
-      border-color: var(--ami-color);
-      color: var(--ami-color);
-    }
-
     .rhythm-toggle {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 9px;
       background: #020306;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1004,12 +952,11 @@
     }
 
     .char-tile {
-      aspect-ratio: 1 / 1.18;
+      aspect-ratio: 1 / 1.12;
       border-radius: 14px;
       background: rgba(8, 10, 16, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -1021,17 +968,11 @@
     }
 
     .char-glyph {
-      font-size: clamp(23px, 6.4vw, 34px);
+      font-size: clamp(24px, 6.6vw, 35px);
       font-weight: 800;
       color: rgba(244, 249, 255, 0.28);
-      line-height: 1.1;
+      line-height: 1;
       transition: all 0.22s ease;
-    }
-
-    .char-num {
-      font-size: 9px;
-      color: #5b6a82;
-      margin-top: 3px;
     }
 
     .char-tile.next {
@@ -1060,10 +1001,6 @@
     .char-tile.lit .char-glyph {
       color: #ffffff;
       text-shadow: 0 0 10px var(--ami-color), 0 0 20px var(--ami-glow);
-    }
-
-    .char-tile.lit .char-num {
-      color: var(--ami-color);
     }
 
     .six-grid.bloom .char-tile {
@@ -1319,7 +1256,7 @@
         <span class="brand-title">莲华念诵 · Lotus Tracker</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="icon-btn sound-on" id="btnSound" title="磬声开关">磬·开</button>
+        <button type="button" class="icon-btn sound-on" id="btnSound" title="木鱼声开关">木鱼·开</button>
         <button type="button" class="icon-btn" id="btnHistory" title="每日记录">记录</button>
         <button type="button" class="icon-btn" id="btnSettings" title="目标设置">目标</button>
         <button type="button" class="icon-btn" id="btnBackup" title="备份与恢复">
@@ -1347,15 +1284,7 @@
     <section class="view active" id="viewAmitabha">
       <div class="ami-stage">
         <div class="ami-top">
-          <span class="step-badge" id="amiStepBadge">心念莲开 · 0 / 6</span>
-          <div class="rhythm-controls">
-            <div class="spd-group" id="spdGroup">
-              <button type="button" class="spd-btn" data-ms="830">慢</button>
-              <button type="button" class="spd-btn active" data-ms="580">适中</button>
-              <button type="button" class="spd-btn" data-ms="400">稍快</button>
-            </div>
-            <button type="button" class="rhythm-toggle" id="btnRhythmToggle">节奏引导</button>
-          </div>
+          <button type="button" class="rhythm-toggle" id="btnRhythmToggle">节奏引导</button>
         </div>
 
         <div class="ami-lotus-area" id="amiLotusArea" title="轻触莲华或下方六字依次点亮">
@@ -1404,12 +1333,12 @@
         </div>
 
         <div class="six-grid" id="sixGrid">
-          <div class="char-tile next" data-idx="0"><span class="char-glyph">南</span><span class="char-num">一</span></div>
-          <div class="char-tile" data-idx="1"><span class="char-glyph">无</span><span class="char-num">二</span></div>
-          <div class="char-tile" data-idx="2"><span class="char-glyph">阿</span><span class="char-num">三</span></div>
-          <div class="char-tile" data-idx="3"><span class="char-glyph">弥</span><span class="char-num">四</span></div>
-          <div class="char-tile" data-idx="4"><span class="char-glyph">陀</span><span class="char-num">五</span></div>
-          <div class="char-tile" data-idx="5"><span class="char-glyph">佛</span><span class="char-num">六</span></div>
+          <div class="char-tile next" data-idx="0"><span class="char-glyph">南</span></div>
+          <div class="char-tile" data-idx="1"><span class="char-glyph">无</span></div>
+          <div class="char-tile" data-idx="2"><span class="char-glyph">阿</span></div>
+          <div class="char-tile" data-idx="3"><span class="char-glyph">弥</span></div>
+          <div class="char-tile" data-idx="4"><span class="char-glyph">陀</span></div>
+          <div class="char-tile" data-idx="5"><span class="char-glyph">佛</span></div>
         </div>
 
         <div class="ami-foot">
@@ -1697,6 +1626,7 @@
 
       const STORAGE_KEY = "neon_lotus_mantra_tracker_v5";
       const AMI_ID = "p_namo_amituofo";
+      const RHYTHM_MS = 580;
 
       const DEFAULTS = [
         { id: "p_wangshengzhou", title: "往生咒", goal: 100000, total: 0, text: "" },
@@ -1722,10 +1652,10 @@
       };
 
       let audioCtx = null;
+      let noiseBuffer = null;
       let amiStep = 0;
       let amiBlooming = false;
       let rhythmTimer = null;
-      let rhythmMs = 580;
 
       const $ = (id) => document.getElementById(id);
 
@@ -1749,7 +1679,8 @@
         t._timer = setTimeout(() => t.classList.remove("show"), 2200);
       }
 
-      function playChime(freq) {
+      // Uniform, higher-resonance camphorwood Muyu (木鱼) acoustic model
+      function playMuyu() {
         if (!state.soundOn) return;
         try {
           if (!audioCtx) {
@@ -1758,18 +1689,90 @@
           }
           if (!audioCtx) return;
           if (audioCtx.state === "suspended") audioCtx.resume();
+
+          if (!noiseBuffer) {
+            const len = Math.floor(audioCtx.sampleRate * 0.04);
+            noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.24));
+            }
+          }
+
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq || 528, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.88);
+          const f0 = 860;
+
+          const master = audioCtx.createGain();
+          master.gain.setValueAtTime(0.78, now);
+          master.connect(audioCtx.destination);
+
+          // 1. Crisp carved wooden cavity fundamental ("tok")
+          const osc1 = audioCtx.createOscillator();
+          const gain1 = audioCtx.createGain();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(f0 * 1.04, now);
+          osc1.frequency.exponentialRampToValueAtTime(f0, now + 0.007);
+          osc1.frequency.exponentialRampToValueAtTime(f0 * 0.985, now + 0.085);
+
+          gain1.gain.setValueAtTime(0.0001, now);
+          gain1.gain.linearRampToValueAtTime(0.58, now + 0.0022);
+          gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+          osc1.connect(gain1);
+          gain1.connect(master);
+          osc1.start(now);
+          osc1.stop(now + 0.095);
+
+          // 2. Hardwood upper cavity resonance
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(f0 * 2.26, now);
+          osc2.frequency.exponentialRampToValueAtTime(f0 * 2.20, now + 0.042);
+
+          gain2.gain.setValueAtTime(0.0001, now);
+          gain2.gain.linearRampToValueAtTime(0.32, now + 0.0016);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.046);
+
+          osc2.connect(gain2);
+          gain2.connect(master);
+          osc2.start(now);
+          osc2.stop(now + 0.05);
+
+          // 3. Bright wood shell overtone
+          const osc3 = audioCtx.createOscillator();
+          const gain3 = audioCtx.createGain();
+          osc3.type = "sine";
+          osc3.frequency.setValueAtTime(f0 * 3.95, now);
+
+          gain3.gain.setValueAtTime(0.0001, now);
+          gain3.gain.linearRampToValueAtTime(0.14, now + 0.001);
+          gain3.gain.exponentialRampToValueAtTime(0.0001, now + 0.017);
+
+          osc3.connect(gain3);
+          gain3.connect(master);
+          osc3.start(now);
+          osc3.stop(now + 0.02);
+
+          // 4. Bandpass-filtered wooden mallet impact transient
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = noiseBuffer;
+
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(f0 * 2.0, now);
+          bp.Q.setValueAtTime(3.2, now);
+
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.0001, now);
+          nGain.gain.linearRampToValueAtTime(0.44, now + 0.0012);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+
+          noise.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(master);
+          noise.start(now);
+          noise.stop(now + 0.028);
         } catch (e) {}
       }
 
@@ -1864,7 +1867,7 @@
         const p = getActivePractice();
         $("activeTitle").textContent = p.title;
         const sb = $("btnSound");
-        sb.textContent = state.soundOn ? "磬·开" : "磬·关";
+        sb.textContent = state.soundOn ? "木鱼·开" : "木鱼·关";
         sb.classList.toggle("sound-on", state.soundOn);
 
         const needBackup = state.reminderThreshold > 0 && state.countsSinceBackup >= state.reminderThreshold;
@@ -1929,10 +1932,6 @@
         halo.style.transform = "scale(" + haloScale.toFixed(2) + ")";
         halo.style.opacity = Math.min(0.88, haloOpacity).toFixed(2);
 
-        $("amiStepBadge").textContent = amiStep === 6
-          ? "莲华圆满 · +1"
-          : "心念莲开 · " + amiStep + " / 6";
-
         const tiles = $("sixGrid").querySelectorAll(".char-tile");
         tiles.forEach((tile, idx) => {
           tile.classList.toggle("lit", idx < amiStep);
@@ -1988,17 +1987,16 @@
         void pf.offsetWidth;
         pf.classList.add("show");
 
-        playChime(528);
+        playMuyu();
       }
 
       function advanceAmitabhaStep() {
         if (amiBlooming) return;
         amiStep += 1;
         renderAmitabha();
+        playMuyu();
 
-        if (amiStep < 6) {
-          playChime(440 + amiStep * 36);
-        } else {
+        if (amiStep >= 6) {
           amiBlooming = true;
           addCount(AMI_ID, 1);
 
@@ -2012,8 +2010,6 @@
           pf.classList.remove("show");
           void pf.offsetWidth;
           pf.classList.add("show");
-
-          playChime(660);
 
           setTimeout(() => {
             amiStep = 0;
@@ -2030,11 +2026,10 @@
         stopRhythm();
         $("btnRhythmToggle").classList.add("running");
         $("btnRhythmToggle").textContent = "停止引导";
-        $("spdGroup").classList.add("show");
         advanceAmitabhaStep();
         rhythmTimer = setInterval(() => {
           if (!amiBlooming) advanceAmitabhaStep();
-        }, rhythmMs);
+        }, RHYTHM_MS);
       }
 
       function stopRhythm() {
@@ -2044,7 +2039,6 @@
         }
         $("btnRhythmToggle").classList.remove("running");
         $("btnRhythmToggle").textContent = "节奏引导";
-        $("spdGroup").classList.remove("show");
       }
 
       function openModal(id) {
@@ -2075,7 +2069,7 @@
         const delta = sign * val;
         addCount(targetId, delta);
         closeModal("modalCustomAdd");
-        playChime(sign > 0 ? 660 : 420);
+        playMuyu();
         showToast((sign > 0 ? "已加入 +" : "已减去 -") + fmt(val) + " 遍");
       }
 
@@ -2192,7 +2186,7 @@
           state.soundOn = !state.soundOn;
           save();
           renderHeader();
-          if (state.soundOn) playChime(528);
+          if (state.soundOn) playMuyu();
         });
 
         $("btnSwitchPractice").addEventListener("click", openPracticeModal);
@@ -2240,13 +2234,11 @@
           showToast("已删除项目");
         });
 
-        // Tracker controls
         $("btnLotusTap").addEventListener("click", () => triggerTrackerTap(1));
         $("btnMinus1").addEventListener("click", () => addCount(state.activeId, -1));
         $("btnPlus108").addEventListener("click", () => triggerTrackerTap(108));
         $("btnTrackerCustom").addEventListener("click", () => openCustomAddModal(state.activeId));
 
-        // Amitabha controls
         $("amiLotusArea").addEventListener("click", advanceAmitabhaStep);
         $("sixGrid").querySelectorAll(".char-tile").forEach((tile) => {
           tile.addEventListener("click", (e) => {
@@ -2268,16 +2260,6 @@
           else startRhythm();
         });
 
-        $("spdGroup").querySelectorAll(".spd-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            $("spdGroup").querySelectorAll(".spd-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            rhythmMs = parseInt(btn.dataset.ms, 10) || 580;
-            if (rhythmTimer) startRhythm();
-          });
-        });
-
-        // Custom Lump-Sum Modal controls
         document.querySelectorAll(".preset-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const addVal = parseInt(btn.dataset.add, 10) || 0;
@@ -2291,7 +2273,6 @@
           if (e.key === "Enter") applyCustomDelta(1);
         });
 
-        // Scripture controls
         $("btnFontMinus").addEventListener("click", () => {
           state.refSize = Math.max(14, state.refSize - 2);
           document.documentElement.style.setProperty("--ref-size", state.refSize + "px");
@@ -2324,7 +2305,6 @@
           showToast("经文已保存");
         });
 
-        // History & Backup modals
         $("btnHistory").addEventListener("click", openHistoryModal);
         $("histSelect").addEventListener("change", renderHistoryList);
         $("btnBackup").addEventListener("click", openBackupModal);
